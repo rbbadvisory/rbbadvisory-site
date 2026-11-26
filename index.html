@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBB Advisory</title>
+<meta name="description" content="RBB Advisory. Assessoria financeira independente em suporte a litígios, avaliação de empresas, fusões e aquisições e modelagem financeira.">
+<meta property="og:title" content="RBB Advisory">
+<meta property="og:description" content="Análise técnica e financeira independente em transações, contratos e litígios.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.rbbadvisory.com.br">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316202E'/%3E%3Crect x='7' y='17' width='4' height='8' fill='%238FB3D9'/%3E%3Crect x='14' y='12' width='4' height='13' fill='%238FB3D9'/%3E%3Crect x='21' y='7' width='4' height='18' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Layout: abertura escura com as três barras da marca em escala arquitetônica; depois, seções claras em duas colunas, separadas por fios. */
+  --paper: #F4F5F7;      /* fundo claro da marca */
+  --ink: #16202E;        /* texto, azul-marinho da marca */
+  --muted: #5B6573;      /* texto secundário */
+  --blue: #2F5D8A;       /* azul da marca: faixa e detalhes no claro */
+  --navy: #16202E;       /* azul-marinho da marca: abertura e rodapé */
+  --sky: #8FB3D9;        /* azul-claro da marca: detalhes no escuro */
+  --rule: #DDE1E6;       /* fios no claro */
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #C3CDD9;
+  --display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --body: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --wrap: 1160px;
+  --gutter: 28px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; }
+h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+svg { max-width: 100%; }
+h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 500; }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
+.dark :focus-visible { outline-color: var(--sky); }
+
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Abertura */
+.dark { background: var(--navy); color: var(--on-dark); }
+.opening { position: relative; overflow: hidden; }
+
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px 32px; flex-wrap: wrap; padding-block: 22px; position: relative; z-index: 2; }
+.brand { display: inline-flex; text-decoration: none; }
+.brand .mark { display: block; height: 36px; width: auto; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 34px; font-size: 0.95rem; }
+.nav a { text-decoration: none; padding-block: 6px; border-bottom: 1px solid transparent; color: var(--on-dark); }
+.nav a:hover { border-bottom-color: var(--sky); }
+
+.hero .wrap { position: relative; z-index: 2; padding-block: 104px 148px; }
+.hero h1 { font-size: clamp(2.7rem, 6.1vw, 5.1rem); line-height: 1.02; letter-spacing: -0.012em; max-width: 11.5em; }
+.hero .lead { margin-top: 30px; max-width: 30em; font-size: 1.16rem; color: var(--on-dark-muted); }
+.hero .cta { display: inline-block; margin-top: 44px; text-decoration: none; font-weight: 500; color: var(--navy); background: var(--sky); padding: 14px 26px; border-radius: 2px; }
+.hero .cta:hover { background: var(--on-dark); }
+
+.bars { position: absolute; z-index: 1; bottom: 0; top: 0; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); display: flex; align-items: flex-end; gap: clamp(16px, 2.2vw, 34px); pointer-events: none; }
+.bars span { display: block; width: clamp(54px, 7.4vw, 104px); border-top: 2px solid var(--sky); background: repeating-linear-gradient(90deg, var(--sky) 0 1px, transparent 1px 6px); transform-origin: bottom; animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
+.bars span:nth-child(1) { height: 38%; opacity: 0.55; }
+.bars span:nth-child(2) { height: 62%; opacity: 0.8; animation-delay: 0.12s; }
+.bars span:nth-child(3) { height: 88%; opacity: 0.9; animation-delay: 0.24s; border-top-color: #FFFFFF; background: repeating-linear-gradient(90deg, #FFFFFF 0 1px, transparent 1px 6px); }
+@keyframes rise { from { transform: scaleY(0.82); } }
+
+/* Seções claras */
+.section { padding-block: 104px; }
+.section + .section { border-top: 1px solid var(--rule); }
+.section-title { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.1; letter-spacing: -0.008em; }
+
+/* A empresa */
+.firm { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px 88px; align-items: start; }
+.firm .statement { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.18; letter-spacing: -0.008em; margin-top: 28px; text-wrap: balance; }
+.firm .more { margin-top: 28px; max-width: 33em; color: var(--muted); }
+.principles > div { padding-block: 22px; border-top: 1px solid var(--rule); }
+.principles > div:first-child { border-top: 2px solid var(--blue); }
+.principles dt { font-weight: 600; font-size: 1.02rem; }
+.principles dd { margin-top: 4px; color: var(--muted); font-size: 0.98rem; }
+
+/* Áreas de atuação */
+.areas { margin-top: 56px; }
+.area { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 88px; padding-block: 44px; border-top: 1px solid var(--rule); }
+.area:first-child { border-top: 1px solid var(--ink); }
+.area:last-child { border-bottom: 1px solid var(--rule); }
+.area h3 { font-size: clamp(1.6rem, 2.5vw, 2.1rem); line-height: 1.12; }
+.area p { max-width: 36em; }
+.area ul { margin-top: 18px; display: grid; gap: 8px; color: var(--muted); font-size: 0.98rem; }
+.area li { position: relative; padding-left: 20px; }
+.area li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--blue); }
+
+/* Faixa */
+.band { background: var(--blue); color: var(--on-dark); padding-block: 112px; }
+.band blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.06; letter-spacing: -0.012em; max-width: 15em; text-wrap: balance; }
+.band blockquote::before { content: ""; display: block; width: 64px; height: 2px; background: var(--sky); margin-bottom: 36px; }
+
+/* Liderança */
+.lead-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 88px; margin-top: 56px; align-items: start; }
+.lead-grid h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.08; }
+.lead-grid .role { margin-top: 8px; color: var(--muted); }
+.lead-grid .bio { max-width: 36em; }
+.facts { margin-top: 30px; }
+.facts > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 4px 24px; padding-block: 14px; border-top: 1px solid var(--rule); font-size: 0.98rem; }
+.facts > div:last-child { border-bottom: 1px solid var(--rule); }
+.facts dt { color: var(--muted); }
+
+/* Contato e rodapé */
+.contact { padding-block: 104px 44px; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 88px; align-items: end; }
+.contact h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.05; letter-spacing: -0.012em; max-width: 12em; }
+.contact .mail { display: inline-block; margin-top: 34px; font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-weight: 500; color: var(--on-dark); text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 1px; text-underline-offset: 7px; overflow-wrap: anywhere; }
+.contact .mail:hover { color: var(--sky); }
+.contact .where { margin-top: 14px; color: var(--on-dark-muted); }
+.contact .logo { justify-self: end; width: 100%; max-width: 260px; height: auto; display: block; }
+.legal { margin-top: 88px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; font-size: 0.86rem; color: var(--on-dark-muted); }
+
+@media (max-width: 900px) {
+  .hero .wrap { padding-block: 64px 0; }
+  .bars { position: static; height: 150px; justify-content: flex-end; margin-top: 56px; padding-inline: var(--gutter); }
+  .bars span { width: 58px; }
+  .firm, .area, .lead-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .section { padding-block: 72px; }
+  .band { padding-block: 80px; }
+  .area { padding-block: 34px; }
+  .contact .logo { justify-self: start; max-width: 200px; }
+  .contact { padding-top: 76px; }
+}
+@media (max-width: 520px) {
+  :root { --gutter: 20px; }
+  body { font-size: 16px; }
+  .nav { gap: 2px 22px; }
+  .brand .mark { height: 28px; }
+  .facts > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bars span { animation: none; }
+}
+
+.firm-photo { margin-top: 48px; position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--navy); }
+.firm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.firm-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,32,46,0) 40%, rgba(22,32,46,.35)); pointer-events: none; }
+
+.opening { background: linear-gradient(90deg, #16202E 0%, #16202E 38%, rgba(22,32,46,.72) 55%, rgba(22,32,46,.15) 100%), url(img/foto3.jpg) right 30% / cover no-repeat; }
+.opening .bars { display: none; }
+.band { background: linear-gradient(rgba(22,32,46,.78), rgba(22,32,46,.86)), url(img/foto4.jpg) center / cover no-repeat; }
+.contact { background: linear-gradient(rgba(22,32,46,.80), rgba(22,32,46,.92)), url(img/foto1.jpg) center / cover no-repeat; }
+@media (max-width: 900px) { .opening { background: linear-gradient(180deg, rgba(22,32,46,.92), rgba(22,32,46,.75)), url(img/foto3.jpg) center / cover no-repeat; } }
+
+.portrait { margin-top: 28px; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--rule); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 900px) { .portrait { max-width: 260px; } }
+
+.lead-grid { align-items: stretch; }
+.lead-grid > div:first-child { display: flex; flex-direction: column; }
+.portrait { flex: 1 1 auto; width: 260px !important; max-width: 260px !important; aspect-ratio: auto !important; min-height: 300px; max-height: 380px; }
+.portrait img { height: 100%; object-fit: cover; object-position: center 30%; }
+@media (max-width: 900px) { .portrait { flex: none; width: 220px !important; aspect-ratio: 4 / 5 !important; min-height: 0; } }
+
+#lideranca .lead-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 32px 64px; }
+#lideranca .portrait { width: 100% !important; max-width: 280px !important; min-height: 240px; max-height: none; flex: 1 1 0; }
+#lideranca .bio { max-width: none; }
+@media (max-width: 900px) { #lideranca .lead-grid { grid-template-columns: minmax(0,1fr); } #lideranca .portrait { width: 220px !important; } }
+
+.arows { margin-top: 56px; display: grid; gap: 36px; }
+.arow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 64px; align-items: stretch; padding-bottom: 36px; border-bottom: 1px solid var(--rule); }
+.arow:last-child { border-bottom: 0; padding-bottom: 0; }
+.arow-img { margin: 0; position: relative; min-height: 230px; overflow: hidden; background: var(--navy); }
+.arow-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.55); }
+.arow-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,32,46,.25) 0%, rgba(22,32,46,.55) 55%, rgba(22,32,46,.88) 100%); }
+.arow-img h3 { position: absolute; left: 28px; right: 28px; bottom: 24px; z-index: 1; color: #FFFFFF; font-size: clamp(1.5rem, 2.3vw, 1.95rem); line-height: 1.12; }
+.arow-body { padding-top: 6px; }
+.arow-body ul { margin-top: 18px; display: grid; gap: 8px; color: var(--muted); font-size: 0.98rem; }
+.arow-body li { position: relative; padding-left: 20px; }
+.arow-body li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--blue); }
+@media (max-width: 900px) { .arow { grid-template-columns: minmax(0,1fr); gap: 22px; } .arow-img { min-height: 190px; } }
+</style>
+</head>
+<body>
+
+<div class="dark opening" id="inicio">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#inicio" aria-label="RBB Advisory, início">
+        <svg class="mark" viewBox="43 101.5 427 47.5" role="img" aria-label="RBB Advisory"><g transform="translate(-90.47 67.58) scale(0.93)"><rect x="144.32" y="68" width="9" height="18" fill="#8FB3D9"/><rect x="158.32" y="58" width="9" height="28" fill="#8FB3D9"/><rect x="172.32" y="48" width="9" height="38" fill="#FFFFFF"/></g><path d="M91.66 147.56V143.62L97.78 143.28Q97.78 141.92 97.78 140.62V109.34Q97.78 108.05 97.78 106.76L91.66 106.35V102.41H113.14Q121.71 102.41 126.3 105.43Q130.89 108.46 130.89 113.9Q130.89 116.96 129.12 119.31Q127.36 121.65 123.96 123.05Q120.56 124.44 115.73 124.64V125.05Q118.72 125.12 120.83 125.63Q122.94 126.14 124.36 127.19Q125.79 128.25 126.71 130.02Q127.63 131.78 128.24 134.44L130.55 143.21L136.33 143.75V147.56Q135.38 147.76 134.39 147.93Q133.41 148.1 132.29 148.21Q131.16 148.31 129.87 148.31Q125.79 148.31 123.62 146.88Q121.44 145.45 120.69 141.92L118.79 133.48Q118.24 130.9 117.29 129.51Q116.34 128.11 114.84 127.53Q113.35 126.96 111.04 126.96H107.02V133.42Q107.02 137.02 107.09 140.49Q107.09 141.92 107.09 143.28L113.14 143.62V147.56ZM107.02 123.15H111.65Q115.12 123.15 117.29 122.06Q119.47 120.97 120.52 119Q121.58 117.03 121.58 114.44Q121.58 110.36 119.2 108.39Q116.82 106.42 111.92 106.42H107.09Q107.09 107.92 107.09 109.41Q107.02 112.95 107.02 116.48ZM143.81 147.56V143.62L149.93 143.21Q149.93 141.92 149.93 140.62V109.34Q149.93 108.05 149.93 106.76L143.81 106.35V102.41H165.03Q170.4 102.41 174.17 103.7Q177.95 104.99 179.89 107.41Q181.82 109.82 181.82 113.15Q181.82 116.28 180.16 118.52Q178.49 120.77 175.33 122.06Q172.17 123.35 167.54 123.62V124.03Q172.98 124.24 176.72 125.49Q180.46 126.75 182.4 129.06Q184.34 131.38 184.34 134.84Q184.34 137.5 183.15 139.81Q181.96 142.12 179.51 143.89Q177.06 145.66 173.22 146.61Q169.38 147.56 164.01 147.56ZM159.18 126.07V133.48Q159.18 137.09 159.25 140.56Q159.25 142.05 159.25 143.55H163.06Q169.04 143.55 171.93 141.3Q174.82 139.06 174.82 134.84Q174.82 130.49 172 128.28Q169.18 126.07 163.12 126.07ZM159.25 106.42Q159.25 107.85 159.25 109.28Q159.18 112.81 159.18 116.28V122.2H162.72Q166.12 122.2 168.33 121.28Q170.54 120.36 171.62 118.56Q172.71 116.76 172.71 114.1Q172.71 111.38 171.66 109.72Q170.6 108.05 168.53 107.24Q166.46 106.42 163.33 106.42ZM193.32 147.56V143.62L199.44 143.21Q199.44 141.92 199.44 140.62V109.34Q199.44 108.05 199.44 106.76L193.32 106.35V102.41H214.53Q219.9 102.41 223.68 103.7Q227.45 104.99 229.39 107.41Q231.33 109.82 231.33 113.15Q231.33 116.28 229.66 118.52Q228 120.77 224.83 122.06Q221.67 123.35 217.05 123.62V124.03Q222.49 124.24 226.23 125.49Q229.97 126.75 231.91 129.06Q233.84 131.38 233.84 134.84Q233.84 137.5 232.65 139.81Q231.46 142.12 229.02 143.89Q226.57 145.66 222.73 146.61Q218.88 147.56 213.51 147.56ZM208.68 126.07V133.48Q208.68 137.09 208.75 140.56Q208.75 142.05 208.75 143.55H212.56Q218.54 143.55 221.43 141.3Q224.32 139.06 224.32 134.84Q224.32 130.49 221.5 128.28Q218.68 126.07 212.63 126.07ZM208.75 106.42Q208.75 107.85 208.75 109.28Q208.68 112.81 208.68 116.28V122.2H212.22Q215.62 122.2 217.83 121.28Q220.04 120.36 221.13 118.56Q222.22 116.76 222.22 114.1Q222.22 111.38 221.16 109.72Q220.11 108.05 218.03 107.24Q215.96 106.42 212.83 106.42Z" fill="#FFFFFF"/><rect x="248.2" y="107.7" width="0.9" height="36.8" fill="#8FB3D9"/><g transform="translate(93.52 -168.31) scale(1.68)"><path d="M102.37 180.47 106.26 169.56H108.31L112.26 180.47H110.45L109.45 177.59H105.16L104.18 180.47ZM108.96 176.2 108.33 174.4Q108.08 173.66 107.79 172.66Q107.55 171.88 107.27 170.87Q107 171.9 106.77 172.68Q106.47 173.7 106.24 174.4L105.63 176.2ZM123.69 180.47H120.14V169.56H123.8Q125.41 169.56 126.56 170.21Q127.71 170.86 128.32 172.08Q128.94 173.3 128.94 175Q128.94 176.71 128.32 177.93Q127.7 179.15 126.53 179.81Q125.35 180.47 123.69 180.47ZM121.81 179.01H123.6Q124.84 179.01 125.66 178.55Q126.48 178.09 126.89 177.19Q127.3 176.29 127.3 175Q127.3 173.72 126.89 172.83Q126.49 171.95 125.68 171.49Q124.88 171.02 123.69 171.02H121.81ZM140.38 180.47 136.43 169.56H138.24L140.36 175.63Q140.59 176.33 140.9 177.35Q141.13 178.14 141.41 179.13Q141.69 178.11 141.93 177.34Q142.22 176.33 142.45 175.63L144.51 169.56H146.32L142.42 180.47ZM155.87 169.56V180.47H154.2V169.56ZM168.25 180.66Q167.03 180.66 166.13 180.27Q165.23 179.88 164.72 179.16Q164.21 178.44 164.16 177.44H165.84Q165.89 178.03 166.22 178.42Q166.55 178.81 167.09 179Q167.62 179.19 168.24 179.19Q168.94 179.19 169.48 178.98Q170.02 178.76 170.33 178.36Q170.65 177.96 170.65 177.43Q170.65 176.96 170.37 176.65Q170.1 176.35 169.63 176.15Q169.17 175.95 168.57 175.79L167.3 175.44Q165.96 175.08 165.21 174.38Q164.46 173.68 164.46 172.56Q164.46 171.61 164.97 170.9Q165.48 170.2 166.35 169.81Q167.23 169.41 168.33 169.41Q169.45 169.41 170.3 169.81Q171.15 170.2 171.64 170.88Q172.13 171.56 172.15 172.43H170.52Q170.44 171.68 169.83 171.27Q169.22 170.86 168.29 170.86Q167.63 170.86 167.14 171.07Q166.66 171.27 166.39 171.64Q166.12 172 166.12 172.46Q166.12 172.98 166.44 173.3Q166.76 173.62 167.22 173.8Q167.67 173.99 168.09 174.1L169.15 174.38Q169.67 174.51 170.23 174.73Q170.78 174.96 171.25 175.31Q171.72 175.67 172.01 176.19Q172.3 176.72 172.3 177.46Q172.3 178.38 171.82 179.1Q171.34 179.83 170.44 180.24Q169.53 180.66 168.25 180.66ZM185.13 180.62Q183.71 180.62 182.6 179.95Q181.48 179.28 180.84 178.02Q180.2 176.77 180.2 175.02Q180.2 173.27 180.84 172.02Q181.48 170.76 182.6 170.09Q183.71 169.41 185.13 169.41Q186.54 169.41 187.65 170.09Q188.76 170.76 189.4 172.02Q190.04 173.27 190.04 175.02Q190.04 176.77 189.4 178.02Q188.76 179.28 187.65 179.95Q186.54 180.62 185.13 180.62ZM185.13 179.1Q186.06 179.1 186.79 178.63Q187.53 178.17 187.96 177.25Q188.39 176.34 188.39 175.02Q188.39 173.69 187.96 172.78Q187.53 171.87 186.79 171.4Q186.06 170.94 185.13 170.94Q184.19 170.94 183.45 171.41Q182.71 171.87 182.28 172.79Q181.85 173.7 181.85 175.02Q181.85 176.34 182.28 177.25Q182.71 178.16 183.45 178.63Q184.19 179.1 185.13 179.1ZM198.38 180.47V169.56H202.29Q203.55 169.56 204.39 170Q205.23 170.43 205.65 171.21Q206.07 171.98 206.07 172.99Q206.07 174 205.65 174.76Q205.23 175.51 204.38 175.93Q204.24 176.01 204.08 176.06L206.48 180.47H204.58L202.37 176.35Q202.33 176.35 202.28 176.35H200.05V180.47ZM200.05 174.92H202.11Q202.92 174.92 203.41 174.69Q203.91 174.46 204.14 174.03Q204.38 173.6 204.38 172.99Q204.38 172.37 204.14 171.93Q203.91 171.48 203.41 171.23Q202.91 170.99 202.1 170.99H200.05ZM217.58 180.47V176.13L213.56 169.56H215.51L217.56 173.04Q217.91 173.61 218.17 174.14Q218.3 174.41 218.43 174.74Q218.57 174.39 218.71 174.12Q218.97 173.59 219.29 173.04L221.32 169.56H223.26L219.25 176.13V180.47Z" fill="#FFFFFF"/></g></svg>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#empresa">A empresa</a>
+        <a href="#atuacao">Áreas de atuação</a>
+        <a href="#lideranca">Liderança</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Análise técnica e financeira independente em transações, contratos e litígios.</h1>
+      <p class="lead">Assessoria técnica para companhias e investidores em matérias financeiras e contratuais de alta complexidade. Nossas análises, tecnicamente fundamentadas, apoiam a tomada de decisão, a avaliação de riscos, negociações e litígios judiciais e arbitrais.</p>
+      <a class="cta" href="#contato">Fale com a RBB Advisory</a>
+    </div>
+    <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+  </section>
+</div>
+
+<main>
+
+  <section class="section" id="empresa">
+    <div class="wrap firm">
+      <div>
+        <h2 class="section-title">A empresa</h2>
+        <p class="statement">A RBB Advisory é uma consultoria independente especializada em análise técnica e financeira. Assessoramos companhias e investidores em transações, contratos e litígios, sempre que uma decisão, uma negociação ou uma disputa depende de uma análise financeira rigorosa.</p>
+        <p class="more">Atuamos em matérias financeiras e contratuais de elevada complexidade, nas quais a qualidade da análise é determinante. Nossos trabalhos são fundamentados em evidências e em critérios técnicos reconhecidos pelo mercado. As conclusões são apresentadas de forma objetiva, imparcial e tecnicamente demonstrada, conferindo segurança à tomada de decisão, à negociação e ao julgamento.</p>
+        <figure class="firm-photo"><img src="img/foto2.jpg" alt="" style="object-position:center"></figure>
+      </div>
+      <dl class="principles">
+        <div>
+          <dt>Independência e objetividade</dt>
+          <dd>Atuamos livres de conflitos de interesse. Não distribuímos produtos financeiros nem atuamos para partes com interesses opostos na mesma matéria. Nossas conclusões refletem exclusivamente a análise técnica.</dd>
+        </div>
+        <div>
+          <dt>Rigor e rastreabilidade</dt>
+          <dd>Cada conclusão é sustentada por premissas explícitas, fontes identificadas e cálculos verificáveis, preparados para o escrutínio de contrapartes, conselhos, peritos e tribunais.</dd>
+        </div>
+        <div>
+          <dt>Visão integrada</dt>
+          <dd>Reunimos competências em finanças corporativas, engenharia e análise contratual, o que permite examinar de forma integrada matérias em que aspectos econômicos, técnicos e contratuais são indissociáveis.</dd>
+        </div>
+        <div>
+          <dt>Condução pelo sócio</dt>
+          <dd>Todos os trabalhos são conduzidos diretamente pelo sócio, do diagnóstico à entrega final, com profundidade técnica e um único ponto de responsabilidade.</dd>
+        </div>
+        <div>
+          <dt>Confidencialidade</dt>
+          <dd>Informações de clientes e de casos são tratadas sob sigilo estrito. Por isso, não divulgamos clientes, mandatos ou trabalhos realizados.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="atuacao">
+    <div class="wrap">
+      <h2 class="section-title">Áreas de atuação</h2>
+      <div class="arows">
+        <article class="arow">
+          <figure class="arow-img"><img src="img/area_litigios.jpg" alt="" style="object-position:center 40%"><h3>Suporte a litígios e arbitragens</h3></figure>
+          <div class="arow-body">
+            <p>Prestamos suporte técnico a companhias e a seus assessores jurídicos em disputas judiciais e arbitrais que envolvam matéria financeira, contábil ou de engenharia, da avaliação inicial do caso à fase de liquidação.</p>
+            <ul>
+              <li>Avaliação técnica preliminar do caso e da exposição financeira envolvida</li>
+              <li>Assistência técnica em perícias judiciais e arbitrais</li>
+              <li>Quantificação de danos, lucros cessantes e valores em liquidação de sentença</li>
+              <li>Análise crítica de laudos periciais e formulação de quesitos</li>
+              <li>Subsídios técnicos à negociação de acordos</li>
+            </ul>
+          </div>
+        </article>
+        <article class="arow">
+          <figure class="arow-img"><img src="img/area_contratos.jpg" alt="" style="object-position:center"><h3>Contratos e pleitos contratuais</h3></figure>
+          <div class="arow-body">
+            <p>Realizamos a análise técnica e financeira de contratos de longo prazo e de infraestrutura, incluindo pleitos de reequilíbrio econômico-financeiro, aditivos e disputas relacionadas à execução.</p>
+            <ul>
+              <li>Análise de pleitos de reequilíbrio econômico-financeiro</li>
+              <li>Quantificação de impactos de atrasos, alterações de escopo e custos adicionais</li>
+              <li>Revisão de cláusulas de preço, reajuste e penalidades</li>
+              <li>Apoio técnico em negociações e disputas contratuais</li>
+            </ul>
+          </div>
+        </article>
+        <article class="arow">
+          <figure class="arow-img"><img src="img/area_avaliacao.jpg" alt="" style="object-position:center"><h3>Avaliação de empresas e ativos</h3></figure>
+          <div class="arow-body">
+            <p>Elaboramos avaliações econômico-financeiras de companhias, participações societárias e ativos, com metodologia fundamentada e premissas explícitas, para subsidiar decisões societárias, transações e disputas.</p>
+            <ul>
+              <li>Avaliação para aquisição, alienação e ingresso de sócios</li>
+              <li>Apuração de haveres em retiradas de sócios e dissoluções societárias</li>
+              <li>Avaliação de projetos, concessões e contratos de longo prazo</li>
+              <li>Laudos de avaliação e opiniões independentes sobre valor (<i>fairness opinion</i>)</li>
+            </ul>
+          </div>
+        </article>
+        <article class="arow">
+          <figure class="arow-img"><img src="img/area_ma.jpg" alt="" style="object-position:center 60%"><h3>Fusões e aquisições</h3></figure>
+          <div class="arow-body">
+            <p>Assessoramos acionistas e companhias em operações de aquisição, alienação, fusão e associação, com as análises financeiras que sustentam cada etapa da transação, da preparação ao fechamento.</p>
+            <ul>
+              <li>Preparação da companhia e elaboração dos materiais da transação</li>
+              <li>Análise de propostas e de estruturas de preço, incluindo <i>earn-outs</i> e mecanismos de ajuste</li>
+              <li>Suporte à negociação dos termos econômicos dos contratos de compra e venda e dos acordos de acionistas</li>
+              <li>Condução da diligência financeira (<i>due diligence</i>)</li>
+            </ul>
+          </div>
+        </article>
+        <article class="arow">
+          <figure class="arow-img"><img src="img/area_modelagem.jpg" alt="" style="object-position:center"><h3>Modelagem financeira</h3></figure>
+          <div class="arow-body">
+            <p>Desenvolvemos e revisamos modelos econômico-financeiros que fundamentam decisões de investimento, financiamento e estruturação de projetos, com lógica transparente, premissas documentadas e testes de consistência.</p>
+            <ul>
+              <li>Projeções econômico-financeiras e planos de negócios</li>
+              <li>Modelos de financiamento de projetos (<i>project finance</i>) e de concessões</li>
+              <li>Análises de cenários, sensibilidade e viabilidade econômico-financeira</li>
+              <li>Revisão independente e auditoria de modelos existentes</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Princípio de trabalho">
+    <div class="wrap">
+      <blockquote>Decisões relevantes exigem fundamentos técnicos sólidos.</blockquote>
+    </div>
+  </section>
+
+  <section class="section" id="lideranca">
+    <div class="wrap">
+      <h2 class="section-title">Liderança</h2>
+      <div class="lead-grid">
+        <div>
+          <h3>Rodrigo Becker</h3>
+          <p class="role">Sócio-fundador</p>
+          <figure class="portrait"><img src="img/rodrigo.jpg" alt="Rodrigo Becker Barbosa"></figure>
+        </div>
+        <div>
+          <p class="bio">Rodrigo é engenheiro formado pelo Instituto Militar de Engenharia (IME). Profissionalmente, atuou nas áreas de projetos de capital e infraestrutura e de reestruturação empresarial na Alvarez &amp; Marsal, e de banco de investimento na Riza Capital e na XP Inc., onde participou de mais de 20 transações de fusões e aquisições e ofertas de ações. Sua experiência abrange modelagem econômico-financeira, avaliação de empresas, análise de contratos e pleitos de infraestrutura e condução de processos de due diligence. Foi aprovado nos três níveis do Programa CFA, com desempenho entre os 10% melhores do mundo nos níveis I e II.</p>
+          <dl class="facts">
+            <div><dt>Formação</dt><dd>Engenharia de Fortificação e Construção, Instituto Militar de Engenharia (IME)</dd></div>
+            <div><dt>Experiência</dt><dd>Alvarez &amp; Marsal, Riza Capital, XP Inc.</dd></div>
+            <div><dt>Certificação</dt><dd>Aprovado nos três níveis do Programa CFA</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="dark contact" id="contato">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <h2>Fale com a RBB Advisory</h2>
+        <a class="mail" href="mailto:rbecker@rbbadvisory.com.br">rbecker@rbbadvisory.com.br</a>
+        <p class="where">Rua Pais de Araújo, 29, Itaim Bibi<br>São Paulo, SP, CEP 04531-940</p>
+      </div>
+      <svg class="logo" viewBox="44 44 237.63 141" role="img" aria-label="RBB Advisory"><rect x="144.32" y="68" width="9" height="18" fill="#8FB3D9"/><rect x="158.32" y="58" width="9" height="28" fill="#8FB3D9"/><rect x="172.32" y="48" width="9" height="38" fill="#FFFFFF"/><path d="M91.65 147.56V143.61L97.77 143.27Q97.77 141.91 97.77 140.62V109.34Q97.77 108.05 97.77 106.75L91.65 106.35V102.40H113.14Q121.71 102.40 126.30 105.43Q130.89 108.46 130.89 113.9Q130.89 116.96 129.12 119.30Q127.35 121.65 123.95 123.04Q120.55 124.44 115.72 124.64V125.05Q118.71 125.12 120.82 125.63Q122.93 126.14 124.36 127.19Q125.79 128.24 126.70 130.01Q127.62 131.78 128.23 134.43L130.55 143.20L136.33 143.75V147.56Q135.37 147.76 134.39 147.93Q133.40 148.10 132.28 148.20Q131.16 148.30 129.87 148.30Q125.79 148.30 123.61 146.88Q121.43 145.45 120.69 141.91L118.78 133.48Q118.24 130.9 117.29 129.50Q116.33 128.11 114.84 127.53Q113.34 126.95 111.03 126.95H107.02V133.41Q107.02 137.02 107.09 140.48Q107.09 141.91 107.09 143.27L113.14 143.61V147.56ZM107.02 123.14H111.64Q115.11 123.14 117.29 122.06Q119.46 120.97 120.52 119.0Q121.57 117.02 121.57 114.44Q121.57 110.36 119.19 108.39Q116.81 106.42 111.91 106.42H107.09Q107.09 107.91 107.09 109.41Q107.02 112.94 107.02 116.48ZM143.81 147.56V143.61L149.93 143.20Q149.93 141.91 149.93 140.62V109.34Q149.93 108.05 149.93 106.75L143.81 106.35V102.40H165.02Q170.39 102.40 174.17 103.69Q177.94 104.99 179.88 107.40Q181.82 109.82 181.82 113.15Q181.82 116.28 180.15 118.52Q178.49 120.76 175.32 122.06Q172.16 123.35 167.54 123.62V124.03Q172.98 124.23 176.72 125.49Q180.46 126.75 182.40 129.06Q184.33 131.37 184.33 134.84Q184.33 137.49 183.14 139.80Q181.95 142.12 179.51 143.88Q177.06 145.65 173.22 146.60Q169.37 147.56 164.00 147.56ZM159.17 126.07V133.48Q159.17 137.08 159.24 140.55Q159.24 142.05 159.24 143.54H163.05Q169.03 143.54 171.92 141.30Q174.81 139.06 174.81 134.84Q174.81 130.49 171.99 128.28Q169.17 126.07 163.12 126.07ZM159.24 106.42Q159.24 107.84 159.24 109.27Q159.17 112.81 159.17 116.28V122.19H162.71Q166.11 122.19 168.32 121.27Q170.53 120.36 171.62 118.55Q172.71 116.75 172.71 114.10Q172.71 111.38 171.65 109.71Q170.60 108.05 168.52 107.23Q166.45 106.42 163.32 106.42ZM193.31 147.56V143.61L199.43 143.20Q199.43 141.91 199.43 140.62V109.34Q199.43 108.05 199.43 106.75L193.31 106.35V102.40H214.53Q219.90 102.40 223.67 103.69Q227.45 104.99 229.38 107.40Q231.32 109.82 231.32 113.15Q231.32 116.28 229.66 118.52Q227.99 120.76 224.83 122.06Q221.67 123.35 217.04 123.62V124.03Q222.48 124.23 226.22 125.49Q229.96 126.75 231.90 129.06Q233.84 131.37 233.84 134.84Q233.84 137.49 232.65 139.80Q231.46 142.12 229.01 143.88Q226.56 145.65 222.72 146.60Q218.88 147.56 213.51 147.56ZM208.68 126.07V133.48Q208.68 137.08 208.75 140.55Q208.75 142.05 208.75 143.54H212.55Q218.54 143.54 221.43 141.30Q224.32 139.06 224.32 134.84Q224.32 130.49 221.50 128.28Q218.67 126.07 212.62 126.07ZM208.75 106.42Q208.75 107.84 208.75 109.27Q208.68 112.81 208.68 116.28V122.19H212.21Q215.61 122.19 217.82 121.27Q220.03 120.36 221.12 118.55Q222.21 116.75 222.21 114.10Q222.21 111.38 221.16 109.71Q220.10 108.05 218.03 107.23Q215.95 106.42 212.83 106.42Z" fill="#FFFFFF"/><rect x="48" y="174.32" width="40" height="1.4" fill="#8FB3D9"/><path d="M102.37 180.47 106.25 169.56H108.30L112.26 180.47H110.45L109.44 177.59H105.15L104.18 180.47ZM108.95 176.20 108.32 174.40Q108.07 173.66 107.78 172.65Q107.55 171.88 107.27 170.87Q106.99 171.89 106.76 172.68Q106.46 173.69 106.24 174.40L105.63 176.20ZM123.68 180.47H120.14V169.56H123.79Q125.40 169.56 126.55 170.21Q127.70 170.86 128.32 172.08Q128.93 173.30 128.93 175.00Q128.93 176.70 128.32 177.93Q127.70 179.15 126.52 179.81Q125.35 180.47 123.68 180.47ZM121.81 179.00H123.60Q124.83 179.00 125.65 178.54Q126.47 178.08 126.88 177.18Q127.29 176.29 127.29 175.00Q127.29 173.72 126.89 172.83Q126.48 171.94 125.68 171.48Q124.88 171.02 123.68 171.02H121.81ZM140.38 180.47 136.43 169.56H138.23L140.35 175.63Q140.59 176.33 140.90 177.35Q141.12 178.13 141.41 179.13Q141.69 178.11 141.92 177.33Q142.21 176.33 142.44 175.63L144.51 169.56H146.32L142.42 180.47ZM155.87 169.56V180.47H154.20V169.56ZM168.25 180.65Q167.02 180.65 166.12 180.26Q165.22 179.87 164.71 179.15Q164.20 178.43 164.15 177.44H165.83Q165.88 178.03 166.21 178.42Q166.55 178.81 167.08 179.00Q167.62 179.19 168.24 179.19Q168.94 179.19 169.47 178.97Q170.01 178.75 170.33 178.36Q170.64 177.96 170.64 177.43Q170.64 176.95 170.37 176.65Q170.09 176.34 169.63 176.14Q169.16 175.94 168.57 175.79L167.30 175.44Q165.95 175.08 165.20 174.37Q164.45 173.67 164.45 172.55Q164.45 171.61 164.96 170.90Q165.47 170.19 166.35 169.80Q167.22 169.41 168.32 169.41Q169.44 169.41 170.29 169.80Q171.15 170.19 171.63 170.87Q172.12 171.55 172.14 172.43H170.52Q170.44 171.68 169.83 171.27Q169.21 170.86 168.28 170.86Q167.62 170.86 167.14 171.06Q166.65 171.27 166.38 171.63Q166.12 171.99 166.12 172.46Q166.12 172.98 166.43 173.29Q166.75 173.61 167.21 173.80Q167.67 173.99 168.09 174.10L169.15 174.37Q169.67 174.51 170.22 174.73Q170.77 174.95 171.24 175.31Q171.71 175.66 172.00 176.19Q172.29 176.71 172.29 177.45Q172.29 178.37 171.81 179.10Q171.34 179.82 170.43 180.24Q169.53 180.65 168.25 180.65ZM185.12 180.61Q183.71 180.61 182.59 179.94Q181.48 179.27 180.84 178.02Q180.19 176.76 180.19 175.02Q180.19 173.27 180.84 172.01Q181.48 170.76 182.59 170.08Q183.71 169.41 185.12 169.41Q186.54 169.41 187.65 170.08Q188.76 170.76 189.40 172.01Q190.04 173.27 190.04 175.02Q190.04 176.76 189.40 178.02Q188.76 179.27 187.65 179.94Q186.54 180.61 185.12 180.61ZM185.12 179.09Q186.05 179.09 186.79 178.63Q187.53 178.16 187.95 177.25Q188.38 176.34 188.38 175.02Q188.38 173.69 187.95 172.77Q187.53 171.86 186.79 171.40Q186.05 170.93 185.12 170.93Q184.19 170.93 183.45 171.40Q182.71 171.87 182.28 172.78Q181.85 173.69 181.85 175.02Q181.85 176.34 182.28 177.25Q182.71 178.15 183.45 178.62Q184.19 179.09 185.12 179.09ZM198.37 180.47V169.56H202.29Q203.55 169.56 204.39 169.99Q205.23 170.43 205.65 171.20Q206.06 171.98 206.06 172.98Q206.06 173.99 205.64 174.75Q205.22 175.51 204.38 175.93Q204.23 176.00 204.07 176.06L206.47 180.47H204.58L202.37 176.34Q202.32 176.34 202.27 176.34H200.04V180.47ZM200.04 174.92H202.11Q202.92 174.92 203.41 174.69Q203.90 174.45 204.14 174.02Q204.37 173.59 204.37 172.98Q204.37 172.37 204.14 171.92Q203.90 171.47 203.41 171.23Q202.91 170.98 202.09 170.98H200.04ZM217.58 180.47V176.12L213.56 169.56H215.51L217.56 173.03Q217.90 173.61 218.17 174.13Q218.30 174.40 218.43 174.73Q218.57 174.39 218.71 174.11Q218.96 173.58 219.29 173.03L221.31 169.56H223.26L219.25 176.12V180.47Z" fill="#FFFFFF"/><rect x="237.63" y="174.32" width="40" height="1.4" fill="#8FB3D9"/></svg>
+    </div>
+    <div class="legal">
+      <span>© 2026 RBB Advisory | CNPJ 67.053.345/0001-84</span>
+      <span>www.rbbadvisory.com.br</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
