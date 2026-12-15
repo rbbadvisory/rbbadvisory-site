@@ -13,174 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  /* Layout: abertura escura com as três barras da marca em escala arquitetônica; depois, seções claras em duas colunas, separadas por fios. */
-  --paper: #F4F5F7;      /* fundo claro da marca */
-  --ink: #16202E;        /* texto, azul-marinho da marca */
-  --muted: #5B6573;      /* texto secundário */
-  --blue: #2F5D8A;       /* azul da marca: faixa e detalhes no claro */
-  --navy: #16202E;       /* azul-marinho da marca: abertura e rodapé */
-  --sky: #8FB3D9;        /* azul-claro da marca: detalhes no escuro */
-  --rule: #DDE1E6;       /* fios no claro */
-  --on-dark: #FFFFFF;
-  --on-dark-muted: #C3CDD9;
-  --display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --body: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-  --wrap: 1160px;
-  --gutter: 28px;
-  color-scheme: light;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; }
-h1, h2, h3, p, ul, dl, dd, figure, blockquote { margin: 0; padding: 0; }
-ul { list-style: none; }
-a { color: inherit; }
-svg { max-width: 100%; }
-h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 500; }
-
-:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 2px; }
-.dark :focus-visible { outline-color: var(--sky); }
-
-.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
-
-/* Abertura */
-.dark { background: var(--navy); color: var(--on-dark); }
-.opening { position: relative; overflow: hidden; }
-
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px 32px; flex-wrap: wrap; padding-block: 22px; position: relative; z-index: 2; }
-.brand { display: inline-flex; text-decoration: none; }
-.brand .mark { display: block; height: 36px; width: auto; }
-.nav { display: flex; flex-wrap: wrap; gap: 4px 34px; font-size: 0.95rem; }
-.nav a { text-decoration: none; padding-block: 6px; border-bottom: 1px solid transparent; color: var(--on-dark); }
-.nav a:hover { border-bottom-color: var(--sky); }
-
-.hero .wrap { position: relative; z-index: 2; padding-block: 104px 148px; }
-.hero h1 { font-size: clamp(2.7rem, 6.1vw, 5.1rem); line-height: 1.02; letter-spacing: -0.012em; max-width: 11.5em; }
-.hero .lead { margin-top: 30px; max-width: 30em; font-size: 1.16rem; color: var(--on-dark-muted); }
-.hero .cta { display: inline-block; margin-top: 44px; text-decoration: none; font-weight: 500; color: var(--navy); background: var(--sky); padding: 14px 26px; border-radius: 2px; }
-.hero .cta:hover { background: var(--on-dark); }
-
-.bars { position: absolute; z-index: 1; bottom: 0; top: 0; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); display: flex; align-items: flex-end; gap: clamp(16px, 2.2vw, 34px); pointer-events: none; }
-.bars span { display: block; width: clamp(54px, 7.4vw, 104px); border-top: 2px solid var(--sky); background: repeating-linear-gradient(90deg, var(--sky) 0 1px, transparent 1px 6px); transform-origin: bottom; animation: rise 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
-.bars span:nth-child(1) { height: 38%; opacity: 0.55; }
-.bars span:nth-child(2) { height: 62%; opacity: 0.8; animation-delay: 0.12s; }
-.bars span:nth-child(3) { height: 88%; opacity: 0.9; animation-delay: 0.24s; border-top-color: #FFFFFF; background: repeating-linear-gradient(90deg, #FFFFFF 0 1px, transparent 1px 6px); }
-@keyframes rise { from { transform: scaleY(0.82); } }
-
-/* Seções claras */
-.section { padding-block: 104px; }
-.section + .section { border-top: 1px solid var(--rule); }
-.section-title { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.1; letter-spacing: -0.008em; }
-
-/* A empresa */
-.firm { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px 88px; align-items: start; }
-.firm .statement { font-family: var(--display); font-weight: 500; font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.18; letter-spacing: -0.008em; margin-top: 28px; text-wrap: balance; }
-.firm .more { margin-top: 28px; max-width: 33em; color: var(--muted); }
-.principles > div { padding-block: 22px; border-top: 1px solid var(--rule); }
-.principles > div:first-child { border-top: 2px solid var(--blue); }
-.principles dt { font-weight: 600; font-size: 1.02rem; }
-.principles dd { margin-top: 4px; color: var(--muted); font-size: 0.98rem; }
-
-/* Áreas de atuação */
-.areas { margin-top: 56px; }
-.area { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 88px; padding-block: 44px; border-top: 1px solid var(--rule); }
-.area:first-child { border-top: 1px solid var(--ink); }
-.area:last-child { border-bottom: 1px solid var(--rule); }
-.area h3 { font-size: clamp(1.6rem, 2.5vw, 2.1rem); line-height: 1.12; }
-.area p { max-width: 36em; }
-.area ul { margin-top: 18px; display: grid; gap: 8px; color: var(--muted); font-size: 0.98rem; }
-.area li { position: relative; padding-left: 20px; }
-.area li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--blue); }
-
-/* Faixa */
-.band { background: var(--blue); color: var(--on-dark); padding-block: 112px; }
-.band blockquote { font-family: var(--display); font-weight: 500; font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.06; letter-spacing: -0.012em; max-width: 15em; text-wrap: balance; }
-.band blockquote::before { content: ""; display: block; width: 64px; height: 2px; background: var(--sky); margin-bottom: 36px; }
-
-/* Liderança */
-.lead-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 88px; margin-top: 56px; align-items: start; }
-.lead-grid h3 { font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.08; }
-.lead-grid .role { margin-top: 8px; color: var(--muted); }
-.lead-grid .bio { max-width: 36em; }
-.facts { margin-top: 30px; }
-.facts > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 4px 24px; padding-block: 14px; border-top: 1px solid var(--rule); font-size: 0.98rem; }
-.facts > div:last-child { border-bottom: 1px solid var(--rule); }
-.facts dt { color: var(--muted); }
-
-/* Contato e rodapé */
-.contact { padding-block: 104px 44px; }
-.contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 88px; align-items: end; }
-.contact h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); line-height: 1.05; letter-spacing: -0.012em; max-width: 12em; }
-.contact .mail { display: inline-block; margin-top: 34px; font-size: clamp(1.05rem, 2.2vw, 1.4rem); font-weight: 500; color: var(--on-dark); text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 1px; text-underline-offset: 7px; overflow-wrap: anywhere; }
-.contact .mail:hover { color: var(--sky); }
-.contact .where { margin-top: 14px; color: var(--on-dark-muted); }
-.contact .logo { justify-self: end; width: 100%; max-width: 260px; height: auto; display: block; }
-.legal { margin-top: 88px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 32px; font-size: 0.86rem; color: var(--on-dark-muted); }
-
-@media (max-width: 900px) {
-  .hero .wrap { padding-block: 64px 0; }
-  .bars { position: static; height: 150px; justify-content: flex-end; margin-top: 56px; padding-inline: var(--gutter); }
-  .bars span { width: 58px; }
-  .firm, .area, .lead-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
-  .section { padding-block: 72px; }
-  .band { padding-block: 80px; }
-  .area { padding-block: 34px; }
-  .contact .logo { justify-self: start; max-width: 200px; }
-  .contact { padding-top: 76px; }
-}
-@media (max-width: 520px) {
-  :root { --gutter: 20px; }
-  body { font-size: 16px; }
-  .nav { gap: 2px 22px; }
-  .brand .mark { height: 28px; }
-  .facts > div { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .bars span { animation: none; }
-}
-
-.firm-photo { margin-top: 48px; position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--navy); }
-.firm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.firm-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,32,46,0) 40%, rgba(22,32,46,.35)); pointer-events: none; }
-
-.opening { background: linear-gradient(90deg, #16202E 0%, #16202E 38%, rgba(22,32,46,.72) 55%, rgba(22,32,46,.15) 100%), url(img/foto3.jpg) right 30% / cover no-repeat; }
-.opening .bars { display: none; }
-.band { background: linear-gradient(rgba(22,32,46,.78), rgba(22,32,46,.86)), url(img/foto4.jpg) center / cover no-repeat; }
-.contact { background: linear-gradient(rgba(22,32,46,.80), rgba(22,32,46,.92)), url(img/foto1.jpg) center / cover no-repeat; }
-@media (max-width: 900px) { .opening { background: linear-gradient(180deg, rgba(22,32,46,.92), rgba(22,32,46,.75)), url(img/foto3.jpg) center / cover no-repeat; } }
-
-.portrait { margin-top: 28px; width: 100%; max-width: 320px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--rule); }
-.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (max-width: 900px) { .portrait { max-width: 260px; } }
-
-.lead-grid { align-items: stretch; }
-.lead-grid > div:first-child { display: flex; flex-direction: column; }
-.portrait { flex: 1 1 auto; width: 260px !important; max-width: 260px !important; aspect-ratio: auto !important; min-height: 300px; max-height: 380px; }
-.portrait img { height: 100%; object-fit: cover; object-position: center 30%; }
-@media (max-width: 900px) { .portrait { flex: none; width: 220px !important; aspect-ratio: 4 / 5 !important; min-height: 0; } }
-
-#lideranca .lead-grid { grid-template-columns: 280px minmax(0, 1fr); gap: 32px 64px; }
-#lideranca .portrait { width: 100% !important; max-width: 280px !important; min-height: 240px; max-height: none; flex: 1 1 0; }
-#lideranca .bio { max-width: none; }
-@media (max-width: 900px) { #lideranca .lead-grid { grid-template-columns: minmax(0,1fr); } #lideranca .portrait { width: 220px !important; } }
-
-.arows { margin-top: 56px; display: grid; gap: 36px; }
-.arow { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 64px; align-items: stretch; padding-bottom: 36px; border-bottom: 1px solid var(--rule); }
-.arow:last-child { border-bottom: 0; padding-bottom: 0; }
-.arow-img { margin: 0; position: relative; min-height: 230px; overflow: hidden; background: var(--navy); }
-.arow-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.55); }
-.arow-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22,32,46,.25) 0%, rgba(22,32,46,.55) 55%, rgba(22,32,46,.88) 100%); }
-.arow-img h3 { position: absolute; left: 28px; right: 28px; bottom: 24px; z-index: 1; color: #FFFFFF; font-size: clamp(1.5rem, 2.3vw, 1.95rem); line-height: 1.12; }
-.arow-body { padding-top: 6px; }
-.arow-body ul { margin-top: 18px; display: grid; gap: 8px; color: var(--muted); font-size: 0.98rem; }
-.arow-body li { position: relative; padding-left: 20px; }
-.arow-body li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--blue); }
-@media (max-width: 900px) { .arow { grid-template-columns: minmax(0,1fr); gap: 22px; } .arow-img { min-height: 190px; } }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -193,7 +26,7 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 500; 
       <nav class="nav" aria-label="Seções">
         <a href="#empresa">A empresa</a>
         <a href="#atuacao">Áreas de atuação</a>
-        <a href="#lideranca">Liderança</a>
+        <a href="lideranca.html">Liderança</a>
         <a href="#contato">Contato</a>
       </nav>
     </div>
@@ -316,27 +149,6 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); font-weight: 500; 
   <section class="band" aria-label="Princípio de trabalho">
     <div class="wrap">
       <blockquote>Decisões relevantes exigem fundamentos técnicos sólidos.</blockquote>
-    </div>
-  </section>
-
-  <section class="section" id="lideranca">
-    <div class="wrap">
-      <h2 class="section-title">Liderança</h2>
-      <div class="lead-grid">
-        <div>
-          <h3>Rodrigo Becker</h3>
-          <p class="role">Sócio-fundador</p>
-          <figure class="portrait"><img src="img/rodrigo.jpg" alt="Rodrigo Becker Barbosa"></figure>
-        </div>
-        <div>
-          <p class="bio">Rodrigo é engenheiro formado pelo Instituto Militar de Engenharia (IME). Profissionalmente, atuou nas áreas de projetos de capital e infraestrutura e de reestruturação empresarial na Alvarez &amp; Marsal, e de banco de investimento na Riza Capital e na XP Inc. Sua experiência abrange modelagem econômico-financeira, avaliação de empresas, análise de contratos e pleitos de infraestrutura e condução de processos de due diligence. Foi aprovado nos três níveis do Programa CFA, com desempenho entre os 10% melhores do mundo nos níveis I e II.</p>
-          <dl class="facts">
-            <div><dt>Formação</dt><dd>Engenharia de Fortificação e Construção, Instituto Militar de Engenharia (IME)</dd></div>
-            <div><dt>Experiência</dt><dd>Alvarez &amp; Marsal, Riza Capital, XP Inc.</dd></div>
-            <div><dt>Certificação</dt><dd>Aprovado nos três níveis do Programa CFA</dd></div>
-          </dl>
-        </div>
-      </div>
     </div>
   </section>
 
